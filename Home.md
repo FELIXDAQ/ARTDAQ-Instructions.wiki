@@ -20,26 +20,21 @@ While, this definition is not useful for setting up products, it's helpful to be
 
 Finally, we need a temporary directory to use when downloading the tarballs that contain the software products. Once again, for personal use, I typically create a directory called `/tmp/products` when starting the build procedure, and I delete this once I am finished.
 
-## Download Source Products
+## Download Source Products and Building
 
 * Open up a terminal and cd into the temporary directory. 
-* Go to this link (it’s for the wrong bundle of packages, but has the right instruction): http://scisoft.fnal.gov/scisoft/bundles/art/v2_05_00/art-v2_05_00.html
-* Download the three scripts found in the `Building From Source` section
+* Go to this link (it’s for the wrong bundle of packages, but has the right instructions and scripts): http://scisoft.fnal.gov/scisoft/bundles/art/v2_05_00/art-v2_05_00.html
+* Download the three scripts found in the `Building From Source` section into your temporary directory. I like to use `wget` or `curl -OL`.
     * checkPrerequisites
     * pullProducts
     * buildFW
-* Before building, check out the version of artdaq you wish to build. The versions are listed [here](http://scisoft.fnal.gov/scisoft/bundles/artdaq/).
+* As mentioned, you will need to `chmod +x` the scripts
+* Before building, check out the version of artdaq you wish to build. The versions are listed [here](http://scisoft.fnal.gov/scisoft/bundles/artdaq/). Make sure that `buildcfg` and `manifest/*source*` are listed in the subdirectories. These contain the instructions for building the software.
+* Run `checkPrerequisites`. As in the *other* instructions
 
+## Potential Issues
 
-## Building
+### Incorrect CXX_ABI errors
+
 
 ## Adding additional products to the build system using the multi-repository build (MRB) system
-
-Define the following directories:
-
-
-Down at the bottom is a set of instructions for Building from Source
-In this set of instructions are links to three scripts. Download these scripts to the temporary directory
-Run each script in sequence
-Each script needs a chmod +x
-The correct command for the current setup of 
