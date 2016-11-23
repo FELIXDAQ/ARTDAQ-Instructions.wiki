@@ -1,6 +1,6 @@
 Welcome to the ARTDAQ-Instructions wiki!
 
-This wiki is meant to introduce new (and returning) users to installation of the artdaq products via the UPS infrastructure developed by Fermilab. The UPS system is designed to install multiple versions of software on a single system in a modular and portable way.
+This wiki is meant to introduce new (and returning) users to the installation of the artdaq products via the UPS infrastructure developed by Fermilab. The UPS system is designed to install multiple versions of software on a single system in a modular and portable way.
 
 In the UPS infrastructure a "product" is a piece of software or otherwise distributable set of files that is tagged by a version, number, machine flavor (i.e Darwin-XX for OSX machines), and qualifiers for build specification. UPS is then designed to handle interdependencies between products in order to allow the user to efficiently switch between versions and build specifications with ease.
 
@@ -8,16 +8,31 @@ In the UPS infrastructure a "product" is a piece of software or otherwise distri
 
 First, you'll need to define some directories. I've added this section in because, to a new user, the directory framework of ups products can be confusing.
 
+To UPS, products live in top level directories. For now, we'll assume that your system will only have a single product directory, which we'll denote by PRODUCTS, and I'll assume that an environment variable of the same name has been set to a sensible location. For my personal machine, I set the directory to `$HOME/Dev/Products`. For production machines, I've seen locations such as `/protodune/felix/products/`.
+
+For future use, software products that end up in this directory have a structure of:
+
+~~~ bash
+    INSTALL_PREFIX=$PRODUCTS/software_name/version/flavor_qualifiers/
+~~~
+
+While, this definition is not useful for setting up products, it's helpful to become familiar with how software will eventually be setup.
+
+Finally, we need a temporary directory to use when downloading the tarbals that contain the software products. Once again, for personal use, I typically create a directory called /tmp/products when starting the build procedure, and I delete this once I am finished.
+
 ## Download Source Products
+
+* Open up a terminal and cd into the temporary directory. 
+* Go to this link (it’s for the wrong bundle of packages, but has the right instruction): http://scisoft.fnal.gov/scisoft/bundles/art/v2_05_00/art-v2_05_00.html
+* Download the three scripts found in the `Building From Source` section
 
 ## Building
 
 ## Adding additional products to the build system using the multi-repository build (MRB) system
 
 Define the following directories:
-You’ll need to stash tarballs and download scripts in a temporary directory. I typically put things in /tmp/products
-A "product directory" is the top level directory for the software. I put mine in $HOME/Dev/Products
-Go to this link (it’s for the wrong bundle of packages, but has the right instruction): http://scisoft.fnal.gov/scisoft/bundles/art/v2_05_00/art-v2_05_00.html
+
+
 Down at the bottom is a set of instructions for Building from Source
 In this set of instructions are links to three scripts. Download these scripts to the temporary directory
 Run each script in sequence
