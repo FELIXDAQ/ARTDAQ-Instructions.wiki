@@ -30,11 +30,23 @@ Finally, we need a temporary directory to use when downloading the tarballs that
     * buildFW
 * As mentioned, you will need to `chmod +x` the scripts
 * Before building, check out the version of artdaq you wish to build. The versions are listed [here](http://scisoft.fnal.gov/scisoft/bundles/artdaq/). Make sure that `buildcfg` and `manifest/*source*` are listed in the subdirectories. These contain the instructions for building the software.
-* Run `checkPrerequisites`. As in the *other* instructions
+* Run `checkPrerequisites`. As in the *other* instructions, you will need to fix any system dependencies.
+* Run `pullProducts`.
+    * Example: for a product directory: `/Users/kwierman/Dev/Products`, an artdaq version of `v1_13_03`, the command is:
+        * `./pullProducts /Users/kwierman/Dev/Products/ source artdaq-1.13.03`
+    * This will take some time. For me, this is equivalent to 1 coffee break.
+* Run `buildFW`.
+    * Example:
+        * `./buildFW -b e10 /Users/kwierman/Dev/Products/ debug artdaq-1.13.03`
+        * The `-b e10` flag is the current build system. You can find which one to use by looking in the manifest subdirectory of the [bundle version](http://scisoft.fnal.gov/scisoft/bundles/artdaq/), and seeing which flag the binary distributables are using.
+        * The directory is the same one as before
+        * The build specification is because I run `debug` on my personal machine and `prof` on my production machines.
+        * The last argument is the product that I want to setup and the version number. This can once againbe found on scisoft.
+        * I could have optionally added in more flags
 
-## Potential Issues
+## Known Issues
 
 ### Incorrect CXX_ABI errors
-
+This bug requires time to replicate. I'll come back to this once I have time.
 
 ## Adding additional products to the build system using the multi-repository build (MRB) system
