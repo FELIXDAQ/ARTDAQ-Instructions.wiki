@@ -18,13 +18,18 @@ For future use, software products that end up in this directory have a structure
 
 While, this definition is not useful for setting up products, it's helpful to become familiar with how software will eventually be setup.
 
-Finally, we need a temporary directory to use when downloading the tarbals that contain the software products. Once again, for personal use, I typically create a directory called /tmp/products when starting the build procedure, and I delete this once I am finished.
+Finally, we need a temporary directory to use when downloading the tarballs that contain the software products. Once again, for personal use, I typically create a directory called `/tmp/products` when starting the build procedure, and I delete this once I am finished.
 
 ## Download Source Products
 
 * Open up a terminal and cd into the temporary directory. 
 * Go to this link (it’s for the wrong bundle of packages, but has the right instruction): http://scisoft.fnal.gov/scisoft/bundles/art/v2_05_00/art-v2_05_00.html
 * Download the three scripts found in the `Building From Source` section
+    * checkPrerequisites
+    * pullProducts
+    * buildFW
+* Before building, check out the version of artdaq you wish to build. The versions are listed [here](http://scisoft.fnal.gov/scisoft/bundles/artdaq/).
+
 
 ## Building
 
