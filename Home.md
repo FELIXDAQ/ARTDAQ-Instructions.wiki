@@ -16,7 +16,7 @@ For future use, software products that end up in this directory have a structure
    $PRODUCT_DIR/software_name/version/flavor_qualifiers/
 ~~~
 
-While, this definition is not useful for setting up products, it's helpful to become familiar with how software will eventually be setup.
+While this definition is not useful for setting up products, it's helpful to become familiar with how software will eventually be setup.
 
 Finally, we need a temporary directory to use when downloading the tarballs that contain the software products. Once again, for personal use, I typically create a directory called `/tmp/products` when starting the build procedure, and I delete this once I am finished.
 
