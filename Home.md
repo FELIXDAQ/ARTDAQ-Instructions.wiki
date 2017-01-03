@@ -112,3 +112,22 @@ This must be done _for all versions of cmake_.
 And this
 
 ## Adding additional products to the build system using the multi-repository build (MRB) system
+
+Since I haven't found (yet) an existing source target build that includes mrb, we're going to do this by hand.
+
+First, pull down mrb and it's dependencies into the download directory.
+
+
+~~~ bash
+cd /tmp/products
+wget http://scisoft.fnal.gov/scisoft/packages/mrb/v1_08_04/mrb-1.08.04-noarch.tar.bz2
+wget http://scisoft.fnal.gov/scisoft/packages/cetpkgsupport/v1_11_00/cetpkgsupport-1.11.00-noarch.tar.bz2
+~~~
+
+Then, cd into the product directory and unzip from there.
+
+~~~ bash
+/Users/kwierman/Dev/Products/
+tar -xvf /tmp/products/http://scisoft.fnal.gov/scisoft/packages/mrb/v1_08_04/mrb-1.08.04-noarch.tar.bz2
+tar -xvf /tmp/products/http://scisoft.fnal.gov/scisoft/packages/cetpkgsupport/v1_11_00/cetpkgsupport-1.11.00-noarch.tar.bz2
+~~~
